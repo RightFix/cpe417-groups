@@ -1,0 +1,57 @@
+[
+  {"id":1,"title":"Foundations of Machine and Assembly Language","subtopics":[
+    "Machine language, instruction encoding, and the stored-program concept",
+    "Assembly language, mnemonics, and the assembler's role",
+    "Instruction set architecture (ISA) and the fetch–decode–execute cycle",
+    "High-level vs. low-level vs. assembly language: abstraction and trade-offs",
+    "Historical and contemporary architectures (x86, ARM, MIPS)"
+  ]},
+  {"id":2,"title":"Data Representation and Numbering Systems","subtopics":[
+    "Binary, octal, hexadecimal, and base conversion",
+    "Signed integer representations (sign-magnitude, one's complement, two's complement)",
+    "Fixed-point and floating-point representation",
+    "Character encoding (ASCII, Unicode) and bit/byte/word organization",
+    "Overflow, underflow, and endianness"
+  ]},
+  {"id":3,"title":"CPU Registers and Instruction Formats","subtopics":[
+    "General-purpose, special-purpose, and status/flag registers",
+    "Instruction format: opcode, operand, and addressing-mode fields",
+    "RISC vs. CISC instruction design",
+    "Stack pointer, program counter, and link register concepts",
+    "Register transfer notation and micro-operations"
+  ]},
+  {"id":4,"title":"Addressing Modes and Operands","subtopics":[
+    "Immediate, register, and direct addressing",
+    "Indirect, indexed, base-relative, and displacement addressing",
+    "Stack and PC-relative addressing",
+    "Effective address computation and operand fetch",
+    "Selection of addressing modes and performance implications"
+  ]},
+  {"id":5,"title":"The Assembly Instruction Set","subtopics":[
+    "Data transfer instructions (MOVE, LOAD, STORE, PUSH, POP)",
+    "Arithmetic and logical instructions (ADD, SUB, MUL, AND, OR, XOR, shifts)",
+    "Comparison, branch, and control-transfer instructions",
+    "String and bit-manipulation instructions"
+  ]},
+  {"id":6,"title":"Assembly Program Structure, Directives, and the Assembler","subtopics":[
+    "Assembler directives/pseudo-ops (data definition, sectioning, equates)",
+    "Symbols, labels, and the symbol table",
+    "Two-pass assembly, relocation, and linking concepts",
+    "Macros and conditional assembly",
+    "Program layout: code, data, stack, and heap segments"
+  ]},
+  {"id":7,"title":"Subroutines, Stack Operations, and Interfacing with High-Level Languages","subtopics":[
+    "Call/return mechanics, stack frames, and parameter passing conventions",
+    "Local variables, recursion, and stack discipline",
+    "Calling conventions and register preservation",
+    "Mixed assembly/high-level language programming and inline assembly",
+    "Interrupts, system calls, and basic exception handling"
+  ]},
+  {"id":8,"title":"Program Development, Debugging, and Practical Application","subtopics":[
+    "Writing, assembling, linking, and running assembly programs (toolchain)",
+    "Debugging with a symbolic debugger (breakpoints, stepping, inspection)",
+    "Performance analysis, instruction counting, and optimization basics",
+    "Laboratory/practical exercises: arithmetic routines, string processing, low-level I/O",
+    "Case studies: embedded/firmware and system-level programming"
+  ]}
+]

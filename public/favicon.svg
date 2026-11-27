@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <rect width="64" height="64" rx="16" fill="#0067f5" />
+  <rect x="20" y="20" width="24" height="24" rx="5" stroke="#fffefa" stroke-width="3.5" />
+  <rect x="27" y="27" width="10" height="10" rx="2" fill="#fffefa" />
+  <!-- Top & bottom pins -->
+  <path d="M26 12v8M38 12v8M26 44v8M38 44v8" stroke="#fffefa" stroke-width="3.5" stroke-linecap="round" />
+  <!-- Left & right pins -->
+  <path d="M12 26h8M12 38h8M44 26h8M44 38h8" stroke="#fffefa" stroke-width="3.5" stroke-linecap="round" />
+</svg>

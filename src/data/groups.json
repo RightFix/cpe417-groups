@@ -1,0 +1,795 @@
+[
+  {
+    "id": 1,
+    "name": "Group 1",
+    "students": [
+      {
+        "sn": 1,
+        "name": "22/EG/CO/1759",
+        "regNo": "22/EG/CO/1759"
+      },
+      {
+        "sn": 2,
+        "name": "23/EG/CO/074",
+        "regNo": "23/EG/CO/074"
+      },
+      {
+        "sn": 3,
+        "name": "23/EG/CO/096",
+        "regNo": "23/EG/CO/096"
+      },
+      {
+        "sn": 4,
+        "name": "22/EG/CO/1637",
+        "regNo": "22/EG/CO/1637"
+      },
+      {
+        "sn": 5,
+        "name": "23/EG/CO/109",
+        "regNo": "23/EG/CO/109"
+      },
+      {
+        "sn": 6,
+        "name": "23/EG/CO/032",
+        "regNo": "23/EG/CO/032"
+      },
+      {
+        "sn": 7,
+        "name": "22/EG/CO/1768",
+        "regNo": "22/EG/CO/1768"
+      },
+      {
+        "sn": 8,
+        "name": "22/EG/CO/1808",
+        "regNo": "22/EG/CO/1808"
+      },
+      {
+        "sn": 9,
+        "name": "23/EG/CO/058",
+        "regNo": "23/EG/CO/058"
+      },
+      {
+        "sn": 10,
+        "name": "22/EG/CO/1745",
+        "regNo": "22/EG/CO/1745"
+      },
+      {
+        "sn": 11,
+        "name": "22/EG/CO/1670",
+        "regNo": "22/EG/CO/1670"
+      },
+      {
+        "sn": 12,
+        "name": "22/EG/CO/1635",
+        "regNo": "22/EG/CO/1635"
+      },
+      {
+        "sn": 13,
+        "name": "22/EG/CO/1698",
+        "regNo": "22/EG/CO/1698"
+      },
+      {
+        "sn": 14,
+        "name": "22/EG/CO/1689",
+        "regNo": "22/EG/CO/1689"
+      },
+      {
+        "sn": 15,
+        "name": "23/EG/CO/129",
+        "regNo": "23/EG/CO/129"
+      },
+      {
+        "sn": 16,
+        "name": "22/EG/CO/1721",
+        "regNo": "22/EG/CO/1721"
+      },
+      {
+        "sn": 17,
+        "name": "22/EG/CO/1769",
+        "regNo": "22/EG/CO/1769"
+      },
+      {
+        "sn": 18,
+        "name": "22/EG/CO/1740",
+        "regNo": "22/EG/CO/1740"
+      },
+      {
+        "sn": 19,
+        "name": "23/EG/CO/051",
+        "regNo": "23/EG/CO/051"
+      }
+    ]
+  },
+  {
+    "id": 2,
+    "name": "Group 2",
+    "students": [
+      {
+        "sn": 1,
+        "name": "22/EG/CO/1688",
+        "regNo": "22/EG/CO/1688"
+      },
+      {
+        "sn": 2,
+        "name": "23/EG/CO/006",
+        "regNo": "23/EG/CO/006"
+      },
+      {
+        "sn": 3,
+        "name": "23/EG/CO/086",
+        "regNo": "23/EG/CO/086"
+      },
+      {
+        "sn": 4,
+        "name": "23/EG/CO/013",
+        "regNo": "23/EG/CO/013"
+      },
+      {
+        "sn": 5,
+        "name": "23/EG/CO/009",
+        "regNo": "23/EG/CO/009"
+      },
+      {
+        "sn": 6,
+        "name": "22/EG/CO/1706",
+        "regNo": "22/EG/CO/1706"
+      },
+      {
+        "sn": 7,
+        "name": "23/EG/CO/004",
+        "regNo": "23/EG/CO/004"
+      },
+      {
+        "sn": 8,
+        "name": "22/EG/CO/1692",
+        "regNo": "22/EG/CO/1692"
+      },
+      {
+        "sn": 9,
+        "name": "24/EG/CO/387",
+        "regNo": "24/EG/CO/387"
+      },
+      {
+        "sn": 10,
+        "name": "24/EG/CO/266",
+        "regNo": "24/EG/CO/266"
+      },
+      {
+        "sn": 11,
+        "name": "22/EG/CO/1719",
+        "regNo": "22/EG/CO/1719"
+      },
+      {
+        "sn": 12,
+        "name": "23/EG/CO/089",
+        "regNo": "23/EG/CO/089"
+      },
+      {
+        "sn": 13,
+        "name": "22/EG/CO/1767",
+        "regNo": "22/EG/CO/1767"
+      },
+      {
+        "sn": 14,
+        "name": "22/EG/CO/1733",
+        "regNo": "22/EG/CO/1733"
+      },
+      {
+        "sn": 15,
+        "name": "24/EG/CO/274",
+        "regNo": "24/EG/CO/274"
+      },
+      {
+        "sn": 16,
+        "name": "23/EG/CO/114",
+        "regNo": "23/EG/CO/114"
+      },
+      {
+        "sn": 17,
+        "name": "23/EG/CO/133",
+        "regNo": "23/EG/CO/133"
+      },
+      {
+        "sn": 18,
+        "name": "22/EG/CO/1691",
+        "regNo": "22/EG/CO/1691"
+      },
+      {
+        "sn": 19,
+        "name": "22/EG/CO/1739",
+        "regNo": "22/EG/CO/1739"
+      }
+    ]
+  },
+  {
+    "id": 3,
+    "name": "Group 3",
+    "students": [
+      {
+        "sn": 1,
+        "name": "22/EG/CO/1810",
+        "regNo": "22/EG/CO/1810"
+      },
+      {
+        "sn": 2,
+        "name": "22/EG/CO/1730",
+        "regNo": "22/EG/CO/1730"
+      },
+      {
+        "sn": 3,
+        "name": "23/EG/CO/064",
+        "regNo": "23/EG/CO/064"
+      },
+      {
+        "sn": 4,
+        "name": "22/EG/CO/1651",
+        "regNo": "22/EG/CO/1651"
+      },
+      {
+        "sn": 5,
+        "name": "22/EG/CO/1797",
+        "regNo": "22/EG/CO/1797"
+      },
+      {
+        "sn": 6,
+        "name": "22/EG/CO/1634",
+        "regNo": "22/EG/CO/1634"
+      },
+      {
+        "sn": 7,
+        "name": "23/EG/CO/085",
+        "regNo": "23/EG/CO/085"
+      },
+      {
+        "sn": 8,
+        "name": "23/EG/CO/119",
+        "regNo": "23/EG/CO/119"
+      },
+      {
+        "sn": 9,
+        "name": "23/EG/CO/062",
+        "regNo": "23/EG/CO/062"
+      },
+      {
+        "sn": 10,
+        "name": "22/EG/CO/1723",
+        "regNo": "22/EG/CO/1723"
+      },
+      {
+        "sn": 11,
+        "name": "23/EG/CO/037",
+        "regNo": "23/EG/CO/037"
+      },
+      {
+        "sn": 12,
+        "name": "22/EG/CO/1764",
+        "regNo": "22/EG/CO/1764"
+      },
+      {
+        "sn": 13,
+        "name": "23/EG/CO/108",
+        "regNo": "23/EG/CO/108"
+      },
+      {
+        "sn": 14,
+        "name": "23/EG/CO/082",
+        "regNo": "23/EG/CO/082"
+      },
+      {
+        "sn": 15,
+        "name": "22/EG/CO/1724",
+        "regNo": "22/EG/CO/1724"
+      },
+      {
+        "sn": 16,
+        "name": "23/EG/CO/027",
+        "regNo": "23/EG/CO/027"
+      },
+      {
+        "sn": 17,
+        "name": "23/EG/CO/029",
+        "regNo": "23/EG/CO/029"
+      },
+      {
+        "sn": 18,
+        "name": "23/EG/CO/018",
+        "regNo": "23/EG/CO/018"
+      },
+      {
+        "sn": 19,
+        "name": "23/EG/CO/038",
+        "regNo": "23/EG/CO/038"
+      }
+    ]
+  },
+  {
+    "id": 4,
+    "name": "Group 4",
+    "students": [
+      {
+        "sn": 1,
+        "name": "23/EG/CO/087",
+        "regNo": "23/EG/CO/087"
+      },
+      {
+        "sn": 2,
+        "name": "22/EG/CO/1789",
+        "regNo": "22/EG/CO/1789"
+      },
+      {
+        "sn": 3,
+        "name": "22/EG/CO/1662",
+        "regNo": "22/EG/CO/1662"
+      },
+      {
+        "sn": 4,
+        "name": "23/EG/CO/079",
+        "regNo": "23/EG/CO/079"
+      },
+      {
+        "sn": 5,
+        "name": "22/EG/CO/1650",
+        "regNo": "22/EG/CO/1650"
+      },
+      {
+        "sn": 6,
+        "name": "22/EG/CO/1736",
+        "regNo": "22/EG/CO/1736"
+      },
+      {
+        "sn": 7,
+        "name": "22/EG/CO/1666",
+        "regNo": "22/EG/CO/1666"
+      },
+      {
+        "sn": 8,
+        "name": "22/EG/CO/1639",
+        "regNo": "22/EG/CO/1639"
+      },
+      {
+        "sn": 9,
+        "name": "23/EG/CO/092",
+        "regNo": "23/EG/CO/092"
+      },
+      {
+        "sn": 10,
+        "name": "22/EG/CO/1791",
+        "regNo": "22/EG/CO/1791"
+      },
+      {
+        "sn": 11,
+        "name": "23/EG/CO/003",
+        "regNo": "23/EG/CO/003"
+      },
+      {
+        "sn": 12,
+        "name": "22/EG/CO/1788",
+        "regNo": "22/EG/CO/1788"
+      },
+      {
+        "sn": 13,
+        "name": "22/EG/CO/1687",
+        "regNo": "22/EG/CO/1687"
+      },
+      {
+        "sn": 14,
+        "name": "22/EG/CO/1750",
+        "regNo": "22/EG/CO/1750"
+      },
+      {
+        "sn": 15,
+        "name": "22/EG/CO/1643",
+        "regNo": "22/EG/CO/1643"
+      },
+      {
+        "sn": 16,
+        "name": "22/EG/CO/1782",
+        "regNo": "22/EG/CO/1782"
+      },
+      {
+        "sn": 17,
+        "name": "22/EG/CO/1776",
+        "regNo": "22/EG/CO/1776"
+      },
+      {
+        "sn": 18,
+        "name": "22/EG/CO/1771",
+        "regNo": "22/EG/CO/1771"
+      }
+    ]
+  },
+  {
+    "id": 5,
+    "name": "Group 5",
+    "students": [
+      {
+        "sn": 1,
+        "name": "23/EG/CO/036",
+        "regNo": "23/EG/CO/036"
+      },
+      {
+        "sn": 2,
+        "name": "22/EG/CO/1668",
+        "regNo": "22/EG/CO/1668"
+      },
+      {
+        "sn": 3,
+        "name": "22/EG/CO/1648",
+        "regNo": "22/EG/CO/1648"
+      },
+      {
+        "sn": 4,
+        "name": "22/EG/CO/1649",
+        "regNo": "22/EG/CO/1649"
+      },
+      {
+        "sn": 5,
+        "name": "23/EG/CO/014",
+        "regNo": "23/EG/CO/014"
+      },
+      {
+        "sn": 6,
+        "name": "23/EG/CO/071",
+        "regNo": "23/EG/CO/071"
+      },
+      {
+        "sn": 7,
+        "name": "23/EG/CO/135",
+        "regNo": "23/EG/CO/135"
+      },
+      {
+        "sn": 8,
+        "name": "22/EG/CO/1761",
+        "regNo": "22/EG/CO/1761"
+      },
+      {
+        "sn": 9,
+        "name": "23/EG/CO/093",
+        "regNo": "23/EG/CO/093"
+      },
+      {
+        "sn": 10,
+        "name": "22/EG/CO/1675",
+        "regNo": "22/EG/CO/1675"
+      },
+      {
+        "sn": 11,
+        "name": "22/EG/CO/1693",
+        "regNo": "22/EG/CO/1693"
+      },
+      {
+        "sn": 12,
+        "name": "23/EG/CO/056",
+        "regNo": "23/EG/CO/056"
+      },
+      {
+        "sn": 13,
+        "name": "23/EG/CO/005",
+        "regNo": "23/EG/CO/005"
+      },
+      {
+        "sn": 14,
+        "name": "23/EG/CO/008",
+        "regNo": "23/EG/CO/008"
+      },
+      {
+        "sn": 15,
+        "name": "23/EG/CO/017",
+        "regNo": "23/EG/CO/017"
+      },
+      {
+        "sn": 16,
+        "name": "23/EG/CO/019",
+        "regNo": "23/EG/CO/019"
+      },
+      {
+        "sn": 17,
+        "name": "24/EG/CO/155",
+        "regNo": "24/EG/CO/155"
+      },
+      {
+        "sn": 18,
+        "name": "22/EG/CO/1658",
+        "regNo": "22/EG/CO/1658"
+      },
+      {
+        "sn": 19,
+        "name": "22/EG/CO/1804",
+        "regNo": "22/EG/CO/1804"
+      }
+    ]
+  },
+  {
+    "id": 6,
+    "name": "Group 6",
+    "students": [
+      {
+        "sn": 1,
+        "name": "22/EG/CO/1716",
+        "regNo": "22/EG/CO/1716"
+      },
+      {
+        "sn": 2,
+        "name": "22/EG/CO/1806",
+        "regNo": "22/EG/CO/1806"
+      },
+      {
+        "sn": 3,
+        "name": "23/EG/CO/060",
+        "regNo": "23/EG/CO/060"
+      },
+      {
+        "sn": 4,
+        "name": "23/EG/CO/121",
+        "regNo": "23/EG/CO/121"
+      },
+      {
+        "sn": 5,
+        "name": "22/EG/CO/1683",
+        "regNo": "22/EG/CO/1683"
+      },
+      {
+        "sn": 6,
+        "name": "22/EG/CO/1741",
+        "regNo": "22/EG/CO/1741"
+      },
+      {
+        "sn": 7,
+        "name": "22/EG/CO/1711",
+        "regNo": "22/EG/CO/1711"
+      },
+      {
+        "sn": 8,
+        "name": "22/EG/CO/1762",
+        "regNo": "22/EG/CO/1762"
+      },
+      {
+        "sn": 9,
+        "name": "23/EG/CO/110",
+        "regNo": "23/EG/CO/110"
+      },
+      {
+        "sn": 10,
+        "name": "22/EG/CO/1718",
+        "regNo": "22/EG/CO/1718"
+      },
+      {
+        "sn": 11,
+        "name": "22/EG/CO/1656",
+        "regNo": "22/EG/CO/1656"
+      },
+      {
+        "sn": 12,
+        "name": "22/EG/CO/1747",
+        "regNo": "22/EG/CO/1747"
+      },
+      {
+        "sn": 13,
+        "name": "23/EG/CO/097",
+        "regNo": "23/EG/CO/097"
+      },
+      {
+        "sn": 14,
+        "name": "23/EG/CO/026",
+        "regNo": "23/EG/CO/026"
+      },
+      {
+        "sn": 15,
+        "name": "23/EG/CO/070",
+        "regNo": "23/EG/CO/070"
+      },
+      {
+        "sn": 16,
+        "name": "22/EG/CO/1712",
+        "regNo": "22/EG/CO/1712"
+      },
+      {
+        "sn": 17,
+        "name": "23/EG/CO/050",
+        "regNo": "23/EG/CO/050"
+      },
+      {
+        "sn": 18,
+        "name": "23/EG/CO/010",
+        "regNo": "23/EG/CO/010"
+      },
+      {
+        "sn": 19,
+        "name": "23/EG/CO/067",
+        "regNo": "23/EG/CO/067"
+      }
+    ]
+  },
+  {
+    "id": 7,
+    "name": "Group 7",
+    "students": [
+      {
+        "sn": 1,
+        "name": "23/EG/CO/102",
+        "regNo": "23/EG/CO/102"
+      },
+      {
+        "sn": 2,
+        "name": "22/EG/CO/1640",
+        "regNo": "22/EG/CO/1640"
+      },
+      {
+        "sn": 3,
+        "name": "23/EG/CO/002",
+        "regNo": "23/EG/CO/002"
+      },
+      {
+        "sn": 4,
+        "name": "22/EG/CO/1775",
+        "regNo": "22/EG/CO/1775"
+      },
+      {
+        "sn": 5,
+        "name": "22/EG/CO/1655",
+        "regNo": "22/EG/CO/1655"
+      },
+      {
+        "sn": 6,
+        "name": "22/EG/CO/1738",
+        "regNo": "22/EG/CO/1738"
+      },
+      {
+        "sn": 7,
+        "name": "22/EG/CO/1731",
+        "regNo": "22/EG/CO/1731"
+      },
+      {
+        "sn": 8,
+        "name": "22/EG/CO/1707",
+        "regNo": "22/EG/CO/1707"
+      },
+      {
+        "sn": 9,
+        "name": "23/EG/CO/044",
+        "regNo": "23/EG/CO/044"
+      },
+      {
+        "sn": 10,
+        "name": "23/EG/CO/052",
+        "regNo": "23/EG/CO/052"
+      },
+      {
+        "sn": 11,
+        "name": "22/EG/CO/1752",
+        "regNo": "22/EG/CO/1752"
+      },
+      {
+        "sn": 12,
+        "name": "23/EG/CO/047",
+        "regNo": "23/EG/CO/047"
+      },
+      {
+        "sn": 13,
+        "name": "23/EG/CO/022",
+        "regNo": "23/EG/CO/022"
+      },
+      {
+        "sn": 14,
+        "name": "22/EG/CO/1758",
+        "regNo": "22/EG/CO/1758"
+      },
+      {
+        "sn": 15,
+        "name": "24/EG/CO/268",
+        "regNo": "24/EG/CO/268"
+      },
+      {
+        "sn": 16,
+        "name": "22/EG/CO/1784",
+        "regNo": "22/EG/CO/1784"
+      },
+      {
+        "sn": 17,
+        "name": "22/EG/CO/1765",
+        "regNo": "22/EG/CO/1765"
+      },
+      {
+        "sn": 18,
+        "name": "23/EG/CO/001",
+        "regNo": "23/EG/CO/001"
+      }
+    ]
+  },
+  {
+    "id": 8,
+    "name": "Group 8",
+    "students": [
+      {
+        "sn": 1,
+        "name": "22/EG/CO/1766",
+        "regNo": "22/EG/CO/1766"
+      },
+      {
+        "sn": 2,
+        "name": "22/EG/CO/1726",
+        "regNo": "22/EG/CO/1726"
+      },
+      {
+        "sn": 3,
+        "name": "23/EG/CO/112",
+        "regNo": "23/EG/CO/112"
+      },
+      {
+        "sn": 4,
+        "name": "22/EG/CO/1717",
+        "regNo": "22/EG/CO/1717"
+      },
+      {
+        "sn": 5,
+        "name": "22/EG/CO/1734",
+        "regNo": "22/EG/CO/1734"
+      },
+      {
+        "sn": 6,
+        "name": "23/EG/CO/103",
+        "regNo": "23/EG/CO/103"
+      },
+      {
+        "sn": 7,
+        "name": "23/EG/CO/041",
+        "regNo": "23/EG/CO/041"
+      },
+      {
+        "sn": 8,
+        "name": "23/EG/CO/034",
+        "regNo": "23/EG/CO/034"
+      },
+      {
+        "sn": 9,
+        "name": "23/EG/CO/375",
+        "regNo": "23/EG/CO/375"
+      },
+      {
+        "sn": 10,
+        "name": "22/EG/CO/1815",
+        "regNo": "22/EG/CO/1815"
+      },
+      {
+        "sn": 11,
+        "name": "22/EG/CO/1697",
+        "regNo": "22/EG/CO/1697"
+      },
+      {
+        "sn": 12,
+        "name": "22/EG/CO/1751",
+        "regNo": "22/EG/CO/1751"
+      },
+      {
+        "sn": 13,
+        "name": "23/EG/CO/031",
+        "regNo": "23/EG/CO/031"
+      },
+      {
+        "sn": 14,
+        "name": "23/EG/CO/122",
+        "regNo": "23/EG/CO/122"
+      },
+      {
+        "sn": 15,
+        "name": "23/EG/CO/095",
+        "regNo": "23/EG/CO/095"
+      },
+      {
+        "sn": 16,
+        "name": "22/EG/CO/1667",
+        "regNo": "22/EG/CO/1667"
+      },
+      {
+        "sn": 17,
+        "name": "23/EG/CO/065",
+        "regNo": "23/EG/CO/065"
+      },
+      {
+        "sn": 18,
+        "name": "22/EG/CO/1646",
+        "regNo": "22/EG/CO/1646"
+      }
+    ]
+  }
+]
