@@ -2582,4 +2582,41 @@
     font-size: 13px;
     color: #444444;
   }
+
+  .all-groups-print {
+    display: block !important;
+  }
+
+  .all-groups-print-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 11px;
+  }
+
+  .all-groups-print-table th,
+  .all-groups-print-table td {
+    border: 1px solid #cccccc;
+    padding: 4px 8px;
+    text-align: left;
+  }
+
+  .all-groups-print-table th {
+    font-weight: 700;
+    background: #f2f2f2;
+  }
+
+  .all-groups-print-table .all-groups-heading td {
+    font-weight: 700;
+    background: #e8e8e8;
+    padding: 6px 8px;
+  }
+
+  .all-groups-print-table .print-sn {
+    width: 60px;
+    text-align: right;
+  }
+
+  .all-groups-print-table tr {
+    break-inside: avoid;
+  }
 }

@@ -7,7 +7,7 @@
 ---
 
 ## 1. Overview & Goals
-Allow students in **CPE 411 — Groupings** to share and discover presentation materials (slide decks, PDFs, documents, diagrams, and external links) for their assigned group, organized by subtopic and optimized for mobile-first usage.
+Allow students in **CPE 417 — Groupings** to share and discover presentation materials (slide decks, PDFs, documents, diagrams, and external links) for their assigned group, organized by subtopic and optimized for mobile-first usage.
 
 ### Key Decisions
 | Area | Decision |

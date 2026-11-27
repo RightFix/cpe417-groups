@@ -1,5 +1,5 @@
 ```yaml
-brand: CPE 411 — Groupings
+brand: CPE 417 — Groupings
 mood: Warm, focused, and academic, offering a soft and approachable interface for discovering course groupings and selecting presentation subtopics and roles.
 scheme: light
 
@@ -151,7 +151,7 @@ components:
 ```
 
 ## Visual Theme & Atmosphere
-**CPE 411 — Groupings** adopts a warm, scholarly, and exceptionally clean visual theme. It cultivates an atmosphere of focused academic organization by using a soft, organic paper-and-ink palette and gentle, rounded forms. The design feels modern yet timeless, like a well-organized digital syllabus and group roster. It prioritizes clarity, mobile-first ergonomics, and approachability so students can quickly find their group, select their subtopic and role, and verify team coverage without visual clutter.
+**CPE 417 — Groupings** adopts a warm, scholarly, and exceptionally clean visual theme. It cultivates an atmosphere of focused academic organization by using a soft, organic paper-and-ink palette and gentle, rounded forms. The design feels modern yet timeless, like a well-organized digital syllabus and group roster. It prioritizes clarity, mobile-first ergonomics, and approachability so students can quickly find their group, select their subtopic and role, and verify team coverage without visual clutter.
 
 **Key Characteristics:**
 * **Warm & Earthy Palette with Cobalt Blue Accent:** The core of the design is a warm off-white `{colors.canvas}` (`#f8f7f4`) and rich brown-black `{colors.ink}` (`#2d241b`), accented by a crisp, authoritative `{colors.primary}` cobalt blue (`#0067f5`).

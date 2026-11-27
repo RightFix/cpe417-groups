@@ -126,8 +126,31 @@ async function ensureSchema() {
       CREATE UNIQUE INDEX IF NOT EXISTS uq_cpe417_group_selections_one_presenter
         ON cpe417_group_selections(group_id, subtopic_index)
         WHERE role_id = 'presenter' AND subtopic_index IS NOT NULL;
+
+      CREATE TABLE IF NOT EXISTS cpe417_students (
+        reg_no TEXT PRIMARY KEY,
+        name TEXT NOT NULL,
+        group_id INTEGER NOT NULL,
+        student_sn INTEGER NOT NULL,
+        created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+      );
+      CREATE INDEX IF NOT EXISTS idx_cpe417_students_group ON cpe417_students(group_id);
+      CREATE UNIQUE INDEX IF NOT EXISTS uq_cpe417_students_group_sn ON cpe417_students(group_id, student_sn);
     `);
   });
+}
+
+/** Hardcoded students plus students registered into the DB for this group. */
+async function loadStudents(groupId: number, group: Group) {
+  const rows = await withClient(async (c) =>
+    (await c.query("SELECT student_sn, reg_no, name FROM cpe417_students WHERE group_id = $1", [groupId])).rows
+  );
+  const dbStudents = rows.map((r) => ({
+    sn: Number(r.student_sn),
+    regNo: String(r.reg_no),
+    name: String(r.name),
+  }));
+  return [...group.students, ...dbStudents];
 }
 
 function loadData() {
@@ -152,6 +175,8 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     const topic = topics.find(t => t.id === groupId);
     if (!group || !topic) return res.status(404).json({ error: "Group not found." });
 
+    const students = await loadStudents(groupId, group);
+
     if (req.method === "GET") {
       const rows = await withClient(async (c) =>
         (await c.query("SELECT student_sn, subtopic_index, role_id, whatsapp FROM cpe417_group_selections WHERE group_id = $1", [groupId])).rows
@@ -165,7 +190,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
           whatsapp: typeof row.whatsapp === "string" && row.whatsapp ? row.whatsapp : null,
         });
       }
-      const selections = group.students.map(s => ({ sn: s.sn, ...(bySn.get(s.sn) ?? { subtopicIndex: null, roleId: null, whatsapp: null }) }));
+      const selections = students.map(s => ({ sn: s.sn, ...(bySn.get(s.sn) ?? { subtopicIndex: null, roleId: null, whatsapp: null }) }));
       return res.status(200).json({ selections });
     }
 
@@ -176,7 +201,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
       const roleId = body.roleId == null || body.roleId === "" ? null : String(body.roleId);
       const regNoRaw = String(body.regNo || "").trim().toLowerCase();
       if (!regNoRaw) return res.status(401).json({ error: "Login required." });
-      const student = group.students.find(s => s.sn === studentSn);
+      const student = students.find(s => s.sn === studentSn);
       if (!student) return res.status(400).json({ error: "Student not found in this group." });
       if (student.regNo.trim().toLowerCase() !== regNoRaw) {
         return res.status(403).json({ error: "You can only edit your own selection." });
@@ -197,7 +222,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
         sub: r.subtopic_index == null ? null : Number(r.subtopic_index),
         role: typeof r.role_id === "string" ? r.role_id : null,
       }));
-      const names = new Map(group.students.map((s) => [s.sn, s.name] as const));
+      const names = new Map(students.map((s) => [s.sn, s.name] as const));
       const violation = validateRoleAssignment(currentRows, studentSn, subtopicIndex, roleId, names);
       if (violation.error) return res.status(409).json({ error: violation.error });
 
@@ -230,7 +255,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
           whatsapp: typeof row.whatsapp === "string" && row.whatsapp ? row.whatsapp : null,
         });
       }
-      const selections = group.students.map(s => ({ sn: s.sn, ...(bySn.get(s.sn) ?? { subtopicIndex: null, roleId: null, whatsapp: null }) }));
+      const selections = students.map(s => ({ sn: s.sn, ...(bySn.get(s.sn) ?? { subtopicIndex: null, roleId: null, whatsapp: null }) }));
       return res.status(200).json({ selections });
     }
 

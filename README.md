@@ -1,10 +1,10 @@
-# CPE 411 — Groupings (React + Express + Supabase/Postgres)
+# CPE 417 — Groupings (React + Express + Supabase/Postgres)
 
-Web app for CPE 411 groups: select a group (`/group1`–`/group9`), view members, pick each student’s subtopic and role, and share group materials (slide decks, PDFs, documents, images, and external links) organized by subtopic. Selections and material metadata are stored in Postgres (Supabase), and uploaded files are stored in Supabase Storage via signed URLs.
+Web app for CPE 417 groups: select a group (`/group1`–`/group8`), view members, pick each student’s subtopic and role, and share group materials (slide decks, PDFs, documents, images, and external links) organized by subtopic. Selections and material metadata are stored in Postgres (Supabase), and uploaded files are stored in Supabase Storage via signed URLs.
 
 ## Data
 - Groups/students: `src/data/groups.ts` (from the provided grouping sheet)
-- Topics/subtopics per group: `src/data/topics.ts` (from the provided course outline; DIY excluded)
+- Topics/subtopics per group: `src/data/topics.ts` (from the CPE 417 course outline)
 
 ## Setup
 1. Install dependencies:
@@ -21,9 +21,9 @@ Web app for CPE 411 groups: select a group (`/group1`–`/group9`), view members
    # Supabase Project API (Project Settings -> API) for file uploads
    SUPABASE_URL=https://YOUR_PROJECT_REF.supabase.co
    SUPABASE_SERVICE_ROLE_KEY=your-service-role-key
-   SUPABASE_STORAGE_BUCKET=group-materials
+   SUPABASE_STORAGE_BUCKET=cpe417-materials
    ```
-   - `DB_URI` is your **Postgres** connection string (`postgresql://...`) used for database tables (`group_selections` and `group_materials`).
+   - `DB_URI` is your **Postgres** connection string (`postgresql://...`) used for database tables (`cpe417_group_selections`, `cpe417_group_materials` and `cpe417_students`).
    - `SUPABASE_URL` is your **Supabase Project HTTPS URL** (`https://<project-ref>.supabase.co` from **Project Settings → Data API**).
    - `SUPABASE_SERVICE_ROLE_KEY` is your **Secret key** (`sb_secret_...` under **Project Settings → API Keys → Secret keys**, or the legacy `service_role` key)—never use the Publishable key here.
    - SSL is enabled automatically for external Postgres connections unless `DB_URI` contains `sslmode=disable` or points to localhost.

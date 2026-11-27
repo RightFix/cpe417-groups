@@ -28,7 +28,7 @@ import {
   TableRow,
 } from "./components/ui/Table";
 import { Toast, type ToastData } from "./components/ui/Toast";
-import { groups, type Student } from "./data/groups";
+import { groups, type Group, type Student } from "./data/groups";
 import { topics } from "./data/topics";
 
 type RoleId = "presenter" | "research" | "slides";
@@ -49,7 +49,7 @@ type SaveState = { kind: "idle" | "saving" | "saved" | "error"; text: string };
 type GroupTab = "roster" | "subtopics" | "materials";
 type RosterFilter = "all" | "selected" | "pending";
 
-const SESSION_KEY = "cpe411_regno";
+const SESSION_KEY = "cpe417_session";
 const normReg = (v: string) => v.trim().toLowerCase();
 
 function findSessionByRegNo(regNo: string): Session | null {
@@ -61,11 +61,21 @@ function findSessionByRegNo(regNo: string): Session | null {
   return null;
 }
 
+function saveSession(session: Session) {
+  try {
+    localStorage.setItem(SESSION_KEY, JSON.stringify(session));
+  } catch {
+    // Ignore storage failures in private browsing
+  }
+}
+
 function readSession(): Session | null {
   try {
     const stored = localStorage.getItem(SESSION_KEY);
     if (!stored) return null;
-    return findSessionByRegNo(stored);
+    const s = JSON.parse(stored) as Session;
+    if (!s?.regNo || !Number.isInteger(s.studentSn) || !Number.isInteger(s.groupId)) return null;
+    return s;
   } catch {
     return null;
   }
@@ -146,7 +156,7 @@ function Footer() {
   return (
     <footer className="footer no-print">
       <a
-        href="https://github.com/RightFix/CPE411-group"
+        href="https://github.com/RightFix/cpe417-groups"
         target="_blank"
         rel="noopener noreferrer"
         className="footer-link"
@@ -212,20 +222,34 @@ function ProgressRing({ percent }: { percent: number }) {
 function LoginPage({ onLogin }: { onLogin: (session: Session) => void }) {
   const [regNo, setRegNo] = useState("");
   const [error, setError] = useState<string | null>(null);
+  const [busy, setBusy] = useState(false);
 
-  const submit = (e: React.FormEvent) => {
+  const submit = async (e: React.FormEvent) => {
     e.preventDefault();
-    const session = findSessionByRegNo(regNo);
-    if (!session) {
-      setError("Registration number not found. Check the format and try again.");
+    if (busy || !regNo.trim()) return;
+    setError(null);
+
+    const local = findSessionByRegNo(regNo);
+    if (local) {
+      saveSession(local);
+      onLogin(local);
       return;
     }
+
+    setBusy(true);
     try {
-      localStorage.setItem(SESSION_KEY, session.regNo);
-    } catch {
-      // Ignore storage failures in private browsing
+      const data = await api<{ session: Session }>("/api/students", {
+        method: "POST",
+        body: JSON.stringify({ regNo: regNo.trim() }),
+      });
+      saveSession(data.session);
+      onLogin(data.session);
+    } catch (err: unknown) {
+      const msg = err instanceof Error ? err.message : "Could not register your number.";
+      setError(msg);
+    } finally {
+      setBusy(false);
     }
-    onLogin(session);
   };
 
   return (
@@ -235,11 +259,12 @@ function LoginPage({ onLogin }: { onLogin: (session: Session) => void }) {
           <header className="page-header">
             <div className="login-brand">
               <ChipLogoIcon size={24} />
-              <span>CPE 411 · Microprocessor &amp; Embedded Systems</span>
+              <span>CPE 417 · Assembly and Machine Language Programming</span>
             </div>
             <h1 className="login-title">Sign in to your group</h1>
             <p className="page-subtitle">
               Enter your registration number to view your assigned group and select your subtopic and role.
+              If your number isn&apos;t listed, you&apos;ll be added automatically to the group with the fewest students.
             </p>
           </header>
 
@@ -252,7 +277,7 @@ function LoginPage({ onLogin }: { onLogin: (session: Session) => void }) {
                   setRegNo(e.target.value);
                   if (error) setError(null);
                 }}
-                placeholder="e.g. 22/EG/CO/1631"
+                placeholder="e.g. 22/EG/CO/1759"
                 autoComplete="off"
                 autoCapitalize="characters"
                 autoCorrect="off"
@@ -260,8 +285,8 @@ function LoginPage({ onLogin }: { onLogin: (session: Session) => void }) {
                 error={error ?? undefined}
                 required
               />
-              <Button type="submit" variant="primary" size="lg" fullWidth>
-                Continue to my group
+              <Button type="submit" variant="primary" size="lg" fullWidth disabled={busy}>
+                {busy ? "Registering…" : "Continue to my group"}
               </Button>
             </form>
           </Card>
@@ -276,18 +301,41 @@ function LoginPage({ onLogin }: { onLogin: (session: Session) => void }) {
    All Groups Directory
    ========================================================================== */
 
-function GroupsList({ session, onLogout }: { session: Session; onLogout: () => void }) {
+function GroupsList({
+  session,
+  onLogout,
+  allGroups,
+}: {
+  session: Session;
+  onLogout: () => void;
+  allGroups: Group[];
+}) {
+  // Continuous S/N across all groups, like the CPE411 groupings sheet.
+  const sizes = allGroups.map((g) => g.students.length);
+  const printGroups = allGroups.map((g, gi) => ({
+    group: g,
+    students: g.students.map((s, si) => ({
+      ...s,
+      printSn: sizes.slice(0, gi).reduce((sum, n) => sum + n, 0) + si + 1,
+    })),
+  }));
+
   return (
     <>
-      <div className="page">
+      <div className="page no-print">
         <Navbar
-          brandLabel="CPE 411"
+          brandLabel="CPE 417"
           studentName={session.name}
           studentRegNo={session.regNo}
           actions={
-            <Button variant="secondary" size="sm" onClick={() => navigate(`/group${session.groupId}`)}>
-              My group
-            </Button>
+            <>
+              <Button variant="secondary" size="sm" onClick={() => navigate(`/group${session.groupId}`)}>
+                My group
+              </Button>
+              <Button variant="secondary" size="sm" onClick={() => window.print()}>
+                <PrinterIcon size={14} /> Print all groups
+              </Button>
+            </>
           }
           onLogout={onLogout}
         />
@@ -296,13 +344,13 @@ function GroupsList({ session, onLogout }: { session: Session; onLogout: () => v
           <header className="page-header">
             <h1 className="page-title">Course Groupings</h1>
             <p className="page-subtitle">
-              Browse all {groups.length} project groups. You can edit your own subtopic and role inside Group{" "}
+              Browse all {allGroups.length} project groups. You can edit your own subtopic and role inside Group{" "}
               {session.groupId}.
             </p>
           </header>
 
           <div className="groups-grid">
-            {groups.map((g) => {
+            {allGroups.map((g) => {
               const topic = topics.find((t) => t.id === g.id)!;
               const mine = g.id === session.groupId;
               return (
@@ -351,7 +399,51 @@ function GroupsList({ session, onLogout }: { session: Session; onLogout: () => v
           </div>
         </main>
       </div>
+
+      <div className="all-groups-print print-only">
+        <div className="print-header">
+          <h2>CPE 417 – ASSEMBLY AND MACHINE LANGUAGE PROGRAMMING</h2>
+          <p>GROUPINGS FOR PRESENTATION AND PROJECT</p>
+        </div>
+        <table className="all-groups-print-table">
+          <thead>
+            <tr>
+              <th>S/N</th>
+              <th>NAMES</th>
+              <th>REG NO</th>
+            </tr>
+          </thead>
+          <tbody>
+            {printGroups.map(({ group, students }) => (
+              <GroupRows key={group.id} name={group.name} students={students} />
+            ))}
+          </tbody>
+        </table>
+      </div>
       <Footer />
+    </>
+  );
+}
+
+function GroupRows({
+  name,
+  students,
+}: {
+  name: string;
+  students: { name: string; regNo: string; printSn: number }[];
+}) {
+  return (
+    <>
+      <tr className="all-groups-heading">
+        <td colSpan={3}>{name.toUpperCase()}</td>
+      </tr>
+      {students.map((s) => (
+        <tr key={s.regNo}>
+          <td className="print-sn">{s.printSn}</td>
+          <td>{s.name}</td>
+          <td className="mono">{s.regNo}</td>
+        </tr>
+      ))}
     </>
   );
 }
@@ -364,12 +456,14 @@ function GroupPage({
   groupId,
   session,
   onLogout,
+  allGroups,
 }: {
   groupId: number;
   session: Session;
   onLogout: () => void;
+  allGroups: Group[];
 }) {
-  const group = groups.find((g) => g.id === groupId)!;
+  const group = allGroups.find((g) => g.id === groupId)!;
   const topic = topics.find((t) => t.id === groupId)!;
 
   const [rows, setRows] = useState<Row[]>(() =>
@@ -671,7 +765,7 @@ function GroupPage({
     <>
       <div className="page page--has-bottom-bar">
       <Navbar
-        brandLabel="CPE 411"
+        brandLabel="CPE 417"
         onBrandClick={() => navigate("/")}
         studentName={session.name}
         studentRegNo={session.regNo}
@@ -1029,7 +1123,7 @@ function GroupPage({
           <Card padding="md" className="print-sheet">
             <div className="print-only print-header">
               <h2>
-                CPE 411 · {group.name} — Group List
+                CPE 417 · {group.name} — Group List
               </h2>
               <p>{topic.title}</p>
             </div>
@@ -1380,6 +1474,26 @@ function GroupPage({
 export default function App() {
   const [session, setSession] = useState<Session | null>(() => readSession());
   const [path, setPath] = useState(() => window.location.pathname);
+  const [allGroups, setAllGroups] = useState<Group[]>(() => groups);
+
+  // Merge students registered into the DB (e.g. numbers not in the hardcoded list).
+  useEffect(() => {
+    api<{ students: { regNo: string; name: string; groupId: number; studentSn: number }[] }>("/api/students")
+      .then((data) => {
+        setAllGroups(
+          groups.map((g) => {
+            const extras = (data.students || [])
+              .filter((s) => s.groupId === g.id)
+              .map((s) => ({ sn: s.studentSn, name: s.name, regNo: s.regNo }))
+              .filter((e) => !g.students.some((s) => s.sn === e.sn));
+            return { ...g, students: [...g.students, ...extras] };
+          })
+        );
+      })
+      .catch(() => {
+        // Keep hardcoded data if the API isn't available yet.
+      });
+  }, [session]);
 
   useEffect(() => {
     const onPop = () => setPath(window.location.pathname);
@@ -1411,6 +1525,8 @@ export default function App() {
   if (!session) return <LoginPage onLogin={onLogin} />;
 
   const groupId = getGroupIdFromPath();
-  if (groupId) return <GroupPage key={groupId} groupId={groupId} session={session} onLogout={onLogout} />;
-  return <GroupsList session={session} onLogout={onLogout} />;
+  if (groupId) {
+    return <GroupPage key={groupId} groupId={groupId} session={session} onLogout={onLogout} allGroups={allGroups} />;
+  }
+  return <GroupsList session={session} onLogout={onLogout} allGroups={allGroups} />;
 }

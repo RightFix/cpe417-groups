@@ -11,10 +11,28 @@ import {
   listGroupMaterials,
   requestMaterialUploadUrl,
 } from "./materials.js";
+import { listDbStudents, registerStudent } from "./students.js";
 
 const app = express();
 app.use(cors());
 app.use(express.json());
+
+app.get("/api/students", async (_req, res) => {
+  try {
+    res.json({ students: await listDbStudents() });
+  } catch (e: any) {
+    res.status(500).json({ error: e?.message || "Server error" });
+  }
+});
+
+app.post("/api/students", async (req, res) => {
+  try {
+    const out = await registerStudent(String(req.body?.regNo || ""));
+    res.status(out.status).json(out.body);
+  } catch (e: any) {
+    res.status(500).json({ error: e?.message || "Server error" });
+  }
+});
 
 app.get("/api/groups/:id/selections", async (req, res) => {
   try {
@@ -24,6 +42,7 @@ app.get("/api/groups/:id/selections", async (req, res) => {
     if (!selections) return res.status(404).json({ error: "Group not found." });
     res.json({ selections });
   } catch (e: any) {
+    console.error("GET selections error:", e);
     res.status(500).json({ error: e?.message || "Server error" });
   }
 });

@@ -28,7 +28,7 @@ function getInitials(fullName: string): string {
 }
 
 export function Navbar({
-  brandLabel = "CPE 411",
+  brandLabel = "CPE 417",
   onBrandClick,
   studentName,
   studentRegNo,

@@ -1,11 +1,20 @@
 import { createRequire } from "module";
 import { withClient } from "./db.js";
+import { listDbStudents } from "./students.js";
 
 const require = createRequire(import.meta.url);
 const groups = require("../src/data/groups.json") as { id: number; name: string; students: { sn: number; name: string; regNo: string }[] }[];
 const topics = require("../src/data/topics.json") as { id: number; title: string; subtopics: string[] }[];
 
 const roleIds = new Set(["presenter", "research", "slides"]);
+
+/** Hardcoded students plus students registered into the DB for this group. */
+async function loadStudents(groupId: number, group: { students: { sn: number; name: string; regNo: string }[] }) {
+  const dbStudents = (await listDbStudents())
+    .filter((s) => s.groupId === groupId)
+    .map((s) => ({ sn: s.studentSn, regNo: s.regNo, name: s.name }));
+  return [...group.students, ...dbStudents];
+}
 
 function normalizeWhatsapp(raw: unknown): { error?: string; value: string | null } {
   const s = String(raw ?? "").trim();
@@ -59,6 +68,7 @@ export async function getGroupSelections(groupId: number) {
   const group = groups.find(g => g.id === groupId);
   const topic = topics.find(t => t.id === groupId);
   if (!group || !topic) return null;
+  const students = await loadStudents(groupId, group);
   return withClient(async (c) => {
     const res = await c.query(
       "SELECT student_sn, subtopic_index, role_id, whatsapp FROM cpe417_group_selections WHERE group_id = $1",
@@ -73,7 +83,7 @@ export async function getGroupSelections(groupId: number) {
         whatsapp: typeof row.whatsapp === "string" && row.whatsapp ? row.whatsapp : null,
       });
     }
-    return group.students.map(s => ({
+    return students.map(s => ({
       ...bySn.get(s.sn) ?? { subtopicIndex: null, roleId: null, whatsapp: null },
       sn: s.sn,
     }));
@@ -91,9 +101,10 @@ export async function setGroupSelection(
   const group = groups.find(g => g.id === groupId);
   const topic = topics.find(t => t.id === groupId);
   if (!group || !topic) return { status: 404, body: { error: "Group not found." } };
+  const students = await loadStudents(groupId, group);
   const regNoNorm = String(regNo || "").trim().toLowerCase();
   if (!regNoNorm) return { status: 401, body: { error: "Login required." } };
-  const student = group.students.find(s => s.sn === studentSn);
+  const student = students.find(s => s.sn === studentSn);
   if (!student) return { status: 400, body: { error: "Student not found in this group." } };
   if (student.regNo.trim().toLowerCase() !== regNoNorm) {
     return { status: 403, body: { error: "You can only edit your own selection." } };
@@ -113,7 +124,7 @@ export async function setGroupSelection(
     sub: r.subtopic_index == null ? null : Number(r.subtopic_index),
     role: typeof r.role_id === "string" ? r.role_id : null,
   }));
-  const names = new Map(group.students.map((s) => [s.sn, s.name] as const));
+  const names = new Map(students.map((s) => [s.sn, s.name] as const));
   const violation = validateRoleAssignment(currentRows, studentSn, subtopicIndex, roleId, names);
   if (violation.error) return { status: 409, body: { error: violation.error } };
 

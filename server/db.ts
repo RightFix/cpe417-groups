@@ -61,6 +61,16 @@ export async function ensureSchema() {
         created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
       );
       CREATE INDEX IF NOT EXISTS idx_cpe417_group_materials_group ON cpe417_group_materials(group_id, created_at DESC);
+
+      CREATE TABLE IF NOT EXISTS cpe417_students (
+        reg_no TEXT PRIMARY KEY,
+        name TEXT NOT NULL,
+        group_id INTEGER NOT NULL,
+        student_sn INTEGER NOT NULL,
+        created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+      );
+      CREATE INDEX IF NOT EXISTS idx_cpe417_students_group ON cpe417_students(group_id);
+      CREATE UNIQUE INDEX IF NOT EXISTS uq_cpe417_students_group_sn ON cpe417_students(group_id, student_sn);
     `);
   });
 }
