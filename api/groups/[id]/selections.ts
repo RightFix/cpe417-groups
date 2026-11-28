@@ -1,11 +1,8 @@
 import type { VercelRequest, VercelResponse } from "@vercel/node";
 import { createRequire } from "module";
-import path from "path";
-import { fileURLToPath } from "url";
 
 const require = createRequire(import.meta.url);
 const pg = require("pg") as typeof import("pg");
-const fs = require("fs") as typeof import("fs");
 
 type Group = { id: number; name: string; students: { sn: number; name: string; regNo: string }[] };
 type Topic = { id: number; title: string; subtopics: string[] };
@@ -155,12 +152,10 @@ async function loadStudents(groupId: number, group: Group) {
 
 function loadData() {
   if (dataCache) return dataCache;
-  const __dirname = path.dirname(fileURLToPath(import.meta.url));
-  const groupsPath = path.join(__dirname, "..", "..", "_data", "groups.json");
-  const topicsPath = path.join(__dirname, "..", "..", "_data", "topics.json");
+  // Literal requires keep these JSON files in the Vercel serverless bundle.
   dataCache = {
-    groups: JSON.parse(fs.readFileSync(groupsPath, "utf8")),
-    topics: JSON.parse(fs.readFileSync(topicsPath, "utf8")),
+    groups: require("../../_data/groups.json") as Group[],
+    topics: require("../../_data/topics.json") as Topic[],
   };
   return dataCache;
 }

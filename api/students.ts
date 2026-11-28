@@ -1,22 +1,21 @@
 import type { VercelRequest, VercelResponse } from "@vercel/node";
 import { createRequire } from "module";
-import path from "path";
-import { fileURLToPath } from "url";
 import { ensureSchema, withClient } from "./_db.js";
 
 const require = createRequire(import.meta.url);
-const fs = require("fs") as typeof import("fs");
 
+type Group = { id: number; name: string; students: { sn: number; name: string; regNo: string }[] };
 type StudentRow = { regNo: string; name: string; groupId: number; studentSn: number };
 
-let cache: { groups: { id: number; name: string; students: { sn: number; name: string; regNo: string }[] }[]; names: Record<string, string> } | null = null;
+let cache: { groups: Group[]; names: Record<string, string> } | null = null;
 
 function loadData() {
   if (cache) return cache;
-  const dir = path.join(path.dirname(fileURLToPath(import.meta.url)), "..", "_data");
-  const groups = JSON.parse(fs.readFileSync(path.join(dir, "groups.json"), "utf8"));
-  const names = JSON.parse(fs.readFileSync(path.join(dir, "names.json"), "utf8"));
-  cache = { groups, names };
+  // Literal requires keep these JSON files in the Vercel serverless bundle.
+  cache = {
+    groups: require("./_data/groups.json") as Group[],
+    names: require("./_data/names.json") as Record<string, string>,
+  };
   return cache;
 }
 

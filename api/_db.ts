@@ -1,6 +1,4 @@
 import { createRequire } from "module";
-import path from "path";
-import { fileURLToPath } from "url";
 
 const require = createRequire(import.meta.url);
 const pg = require("pg") as typeof import("pg");
@@ -84,13 +82,9 @@ export async function ensureSchema() {
 }
 
 export function loadData() {
-  const __dirname = path.dirname(fileURLToPath(import.meta.url));
-  // Read the copies bundled alongside the API functions, so serverless
-  // deployments don't depend on the client's src/data folder.
-  const groupsPath = path.join(__dirname, "_data", "groups.json");
-  const topicsPath = path.join(__dirname, "_data", "topics.json");
-  const fs = require("fs") as typeof import("fs");
-  const groups = JSON.parse(fs.readFileSync(groupsPath, "utf8"));
-  const topics = JSON.parse(fs.readFileSync(topicsPath, "utf8"));
-  return { groups, topics };
+  // Literal requires keep these JSON files in the Vercel serverless bundle.
+  return {
+    groups: require("./_data/groups.json") as { id: number; name: string; students: { sn: number; name: string; regNo: string }[] }[],
+    topics: require("./_data/topics.json") as { id: number; title: string; subtopics: string[] }[],
+  };
 }
