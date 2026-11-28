@@ -9,12 +9,13 @@ import {
 } from "./storage.js";
 
 const require = createRequire(import.meta.url);
-const groups = require("../src/data/groups.json") as {
+// Bundled with the API functions, so this also works in Vercel serverless.
+const groups = require("../api/_data/groups.json") as {
   id: number;
   name: string;
   students: { sn: number; name: string; regNo: string }[];
 }[];
-const topics = require("../src/data/topics.json") as {
+const topics = require("../api/_data/topics.json") as {
   id: number;
   title: string;
   subtopics: string[];

@@ -85,8 +85,10 @@ export async function ensureSchema() {
 
 export function loadData() {
   const __dirname = path.dirname(fileURLToPath(import.meta.url));
-  const groupsPath = path.join(__dirname, "..", "src", "data", "groups.json");
-  const topicsPath = path.join(__dirname, "..", "src", "data", "topics.json");
+  // Read the copies bundled alongside the API functions, so serverless
+  // deployments don't depend on the client's src/data folder.
+  const groupsPath = path.join(__dirname, "_data", "groups.json");
+  const topicsPath = path.join(__dirname, "_data", "topics.json");
   const fs = require("fs") as typeof import("fs");
   const groups = JSON.parse(fs.readFileSync(groupsPath, "utf8"));
   const topics = JSON.parse(fs.readFileSync(topicsPath, "utf8"));

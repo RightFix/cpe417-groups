@@ -3,8 +3,9 @@ import { withClient } from "./db.js";
 import { listDbStudents } from "./students.js";
 
 const require = createRequire(import.meta.url);
-const groups = require("../src/data/groups.json") as { id: number; name: string; students: { sn: number; name: string; regNo: string }[] }[];
-const topics = require("../src/data/topics.json") as { id: number; title: string; subtopics: string[] }[];
+// Bundled with the API functions, so this also works in Vercel serverless.
+const groups = require("../api/_data/groups.json") as { id: number; name: string; students: { sn: number; name: string; regNo: string }[] }[];
+const topics = require("../api/_data/topics.json") as { id: number; title: string; subtopics: string[] }[];
 
 const roleIds = new Set(["presenter", "research", "slides"]);
 
