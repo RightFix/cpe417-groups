@@ -48,53 +48,49 @@
         "name": "ARCHIBONG, ABASIODIONG GODWIN",
         "regNo": "23/EG/CO/058"
       },
+      
       {
         "sn": 10,
-        "name": "ΕΝΟ, ABASIONO UTIBE",
-        "regNo": "22/EG/CO/1745"
-      },
-      {
-        "sn": 11,
         "name": "UDOFA, INIMFONABASI UKEME",
         "regNo": "22/EG/CO/1670"
       },
       {
-        "sn": 12,
+        "sn": 11,
         "name": "OKPOSIN, EDIDIONG SAMUEL",
         "regNo": "22/EG/CO/1635"
       },
       {
-        "sn": 13,
+        "sn": 12,
         "name": "ΟΚΟN, EKEMINI BASSEY",
         "regNo": "22/EG/CO/1698"
       },
       {
-        "sn": 14,
+        "sn": 13,
         "name": "GODWIN, UNIMASHI PIUS",
         "regNo": "22/EG/CO/1689"
       },
       {
-        "sn": 15,
+        "sn": 14,
         "name": "ANIEFIOK, VICTOR NWANAOKWO",
         "regNo": "23/EG/CO/129"
       },
       {
-        "sn": 16,
+        "sn": 15,
         "name": "INIODU, JESSEKING EVARISTUS",
         "regNo": "22/EG/CO/1721"
       },
       {
-        "sn": 17,
+        "sn": 16,
         "name": "USHIE, DIVINE КІРЕН",
         "regNo": "22/EG/CO/1769"
       },
       {
-        "sn": 18,
+        "sn": 17,
         "name": "UDOBIA, DANIEL EBIO",
         "regNo": "22/EG/CO/1740"
       },
       {
-        "sn": 19,
+        "sn": 18,
         "name": "AMBROSE, AWAIFIOK FRIDAY",
         "regNo": "23/EG/CO/051"
       }
@@ -395,7 +391,12 @@
         "sn": 18,
         "name": "OLADELE, OLUWATEMIDARA DAVID",
         "regNo": "22/EG/CO/1771"
-      }
+      },
+      {
+        "sn": 19,
+        "name": "ΕΝΟ, ABASIONO UTIBE",
+        "regNo": "22/EG/CO/1745"
+      },
     ]
   },
   {
