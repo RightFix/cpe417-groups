@@ -87,8 +87,11 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
       }
 
       // Auto-assign to the group with the fewest students; ties go to the
-      // lowest group number. With the current sheet that means 4 → 7 → 8 → 1 → 2 …
-      const groupIds = groups.map((g) => g.id).sort((a, b) => a - b);
+      // lowest group number. Group 1 is reserved for its original members.
+      // With the current sheet that means 4 → 7 → 8 → 2 → 3 …
+      const allIds = groups.map((g) => g.id).sort((a, b) => a - b);
+      const eligibleIds = allIds.filter((id) => id !== 1);
+      const groupIds = eligibleIds.length ? eligibleIds : allIds;
       const dbCounts = await withClient(async (c) =>
         (await c.query("SELECT group_id, COUNT(*)::int AS n FROM cpe417_students GROUP BY group_id")).rows
       );
